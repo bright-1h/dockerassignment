@@ -10,8 +10,8 @@ RUN python -m venv /venv
 COPY requirements.txt .
 RUN /venv/bin/pip install --no-cache-dir -r requirements.txt
 
-# Stage 2 – Runtime: minimal Alpine image, no build tooling
-FROM python:3.11-alpine AS runtime
+# Stage 2 – Runtime: minimal, no build tooling
+FROM python:3.11-slim AS runtime
 
 WORKDIR /app
 
