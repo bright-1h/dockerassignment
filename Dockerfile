@@ -29,7 +29,7 @@ ENV PATH="/venv/bin:$PATH" \
     FLASK_APP=app.py
 
 # Use a non-root user for security
-RUN addgroup -S appuser && adduser -S -G appuser appuser && chown -R appuser /app
+RUN groupadd -r appuser && useradd -r -g appuser appuser && chown -R appuser /app
 USER appuser
 
 # Run the application
